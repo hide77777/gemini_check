@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# --- 設定 ---
 URL="https://gemini.google.com"
 REGION_MARKER=',2,1,200,"'
 BLOCKED_CODES=("CHN" "RUS" "BLR" "CUB" "IRN" "PRK" "SYR" "HKG" "MAC")
@@ -23,7 +22,6 @@ contains_element() {
 check_gemini() {
     local check_time=$(get_local_date_string)
     
-    # ページを取得
     local body=$(curl -sL "$URL")
     
     if [ -z "$body" ]; then
@@ -31,7 +29,6 @@ check_gemini() {
         return
     fi
 
-    # 国コードの抽出 (macOSのgrep互換性を考慮)
     local country_code=$(echo "$body" | grep -oE "$REGION_MARKER[A-Z]{3}" | sed "s/$REGION_MARKER//")
 
     if [ -n "$country_code" ]; then
